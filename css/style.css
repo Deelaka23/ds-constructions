@@ -66,7 +66,7 @@ header {
 }
 
 .logo img {
-    height: 40px; /* Change this number to make the logo bigger or smaller */
+    height: 40px; 
     width: auto;
     display: block;
 }
@@ -109,7 +109,6 @@ header {
 /* Hero Section */
 .hero {
     height: 95vh;
-    /* Change 'center/cover' to 'center bottom/cover' */
     background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.5)), url('../images/project-1.jpeg') center bottom/cover;
     display: flex;
     align-items: center;
@@ -162,9 +161,8 @@ section { padding: 5rem 5%; }
 .page-header p { font-size: 1.25rem; color: var(--text-light); }
 .gallery-container { padding: 2rem 5% 5rem; max-width: 1400px; margin: 0 auto; }
 .masonry-grid { column-count: 3; column-gap: 1.5rem; }
-.masonry-item { break-inside: avoid; margin-bottom: 1.5rem; border-radius: 8px; overflow: hidden; background: var(--brand-gray); cursor: pointer; }
+.masonry-item { break-inside: avoid; margin-bottom: 1.5rem; border-radius: 8px; overflow: hidden; background: var(--brand-gray); cursor: pointer; position: relative; }
 .masonry-item img { width: 100%; display: block; transition: transform 0.5s ease; object-fit: cover; }
-.masonry-item:hover img { transform: scale(1.05); }
 
 /* Footer */
 footer { background: var(--brand-dark); color: var(--white); padding: 5rem 5% 2rem; }
@@ -181,7 +179,6 @@ footer { background: var(--brand-dark); color: var(--white); padding: 5rem 5% 2r
 .footer-logo { background: var(--white); padding: 1rem; border-radius: 8px; display: inline-block; margin-bottom: 1rem; color: var(--brand-dark); font-weight: 700; }
 .copyright { text-align: center; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.1); color: #9CA3AF; font-size: 0.9rem; }
 
-/* --- Lightbox / Full-Screen Image Styles --- */
 /* --- Lightbox / Full-Screen Image Styles --- */
 .lightbox {
     display: none;
@@ -218,12 +215,8 @@ footer { background: var(--brand-dark); color: var(--white); padding: 5rem 5% 2r
     transform: scale(1);
 }
 
-
-
-
-
 .lightbox-close {
-    position: absolute;
+    position: fixed;
     top: 20px;
     right: 40px;
     color: #F3F4F6;
@@ -232,11 +225,14 @@ footer { background: var(--brand-dark); color: var(--white); padding: 5rem 5% 2r
     cursor: pointer;
     transition: color 0.3s ease;
     z-index: 2001;
+    user-select: none; 
+    -webkit-tap-highlight-color: transparent; 
 }
 
 .lightbox-close:hover {
     color: var(--brand-orange);
 }
+
 /* --- Premium Splash Screen Reveal --- */
 .splash-screen {
     position: fixed;
@@ -249,7 +245,6 @@ footer { background: var(--brand-dark); color: var(--white); padding: 5rem 5% 2r
     justify-content: center;
     align-items: center;
     z-index: 9999;
-    /* Ultra-smooth bezier curve for the final slide up */
     transition: transform 1s cubic-bezier(0.85, 0, 0.15, 1);
 }
 
@@ -261,21 +256,18 @@ footer { background: var(--brand-dark); color: var(--white); padding: 5rem 5% 2r
     width: 450px;
 }
 
-/* The Mask creates the illusion of the logo rising out of an invisible floor */
 .logo-mask {
     overflow: hidden;
     padding-bottom: 5px; 
 }
 
 .splash-logo-large {
-    height: 300px; /* Massive and commanding */
+    height: 300px; 
     width: auto;
     transform: translateY(150%);
-    /* Rises up smoothly over 0.8s */
     animation: riseUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards 0.2s;
 }
 
-/* The dark grey track for the loading line */
 .progress-track {
     width: 100%;
     height: 5px;
@@ -284,7 +276,6 @@ footer { background: var(--brand-dark); color: var(--white); padding: 5rem 5% 2r
     overflow: hidden;
 }
 
-/* The bright orange line that fills the track */
 .progress-fill {
     position: absolute;
     top: 0; 
@@ -292,36 +283,11 @@ footer { background: var(--brand-dark); color: var(--white); padding: 5rem 5% 2r
     height: 100%;
     width: 0%;
     background-color: rgb(10, 10, 94);
-    /* Waits for the logo to rise, then zips across */
     animation: fillBar 0.9s cubic-bezier(0.77, 0, 0.175, 1) forwards 0.9s;
 }
 
-/* Triggered by JS */
 .splash-screen.slide-up {
     transform: translateY(-100%);
-}
-
-/* --- Skeleton Loaders for Gallery --- */
-@keyframes skeletonPulse {
-    0% { background-color: #E5E7EB; }
-    100% { background-color: #D1D5DB; }
-}
-
-.masonry-item {
-    background-color: #E5E7EB;
-    animation: skeletonPulse 1.5s infinite alternate;
-    min-height: 200px; /* Gives the box shape before image loads */
-}
-
-.masonry-item img {
-    /* Image stays hidden until fully loaded, then covers the skeleton */
-    opacity: 0; 
-    transition: opacity 0.5s ease, transform 0.5s ease;
-}
-
-/* Added by JS once image downloads */
-.masonry-item img.loaded {
-    opacity: 1;
 }
 
 /* --- Contact Form Styles --- */
@@ -369,17 +335,15 @@ footer { background: var(--brand-dark); color: var(--white); padding: 5rem 5% 2r
     z-index: 2002;
     padding: 1rem;
     transition: color 0.3s ease;
-
-    /* ADD THESE TWO LINES: */
-    user-select: none; /* Stops the blue text-selection box on fast clicking */
-    -webkit-tap-highlight-color: transparent; /* Stops the blue flash on mobile taps */
+    user-select: none; 
+    -webkit-tap-highlight-color: transparent; 
 }
 
 .lightbox-nav:hover { color: var(--brand-orange); }
 .lightbox-prev { left: 20px; }
 .lightbox-next { right: 20px; }
 
-/* --- Skeleton Loaders for Gallery --- */
+/* --- High-Performance Skeleton Loaders --- */
 @keyframes skeletonPulse {
     0% { background-color: #E5E7EB; }
     100% { background-color: #D1D5DB; }
@@ -387,28 +351,34 @@ footer { background: var(--brand-dark); color: var(--white); padding: 5rem 5% 2r
 
 .masonry-item {
     background-color: #E5E7EB;
-    /* This creates the smooth breathing grey effect */
     animation: skeletonPulse 1.5s infinite alternate; 
-    min-height: 250px; /* Gives the box a shape before the image loads */
+    min-height: 250px; 
+    border-radius: 8px; 
+    overflow: hidden;
+    position: relative;
+}
+
+.masonry-item.loaded {
+    background-color: transparent;
+    animation: none;
+    min-height: auto; 
 }
 
 .masonry-item img {
-    /* Image stays hidden until fully loaded */
+    display: block; 
+    width: 100%;
+    height: auto;
     opacity: 0; 
     transition: opacity 0.6s ease, transform 0.5s ease;
+    object-fit: cover;
 }
 
-/* This class gets added by JS exactly when the image finishes downloading */
-.masonry-item img.loaded {
+.masonry-item.loaded img {
     opacity: 1;
 }
 
-/* Mobile styling for arrows */
-@media (max-width: 768px) {
-    .lightbox-nav { font-size: 2rem; padding: 0.5rem; }
-    .lightbox-prev { left: 0px; }
-    .lightbox-next { right: 0px; }
-    .contact-form-wrapper { max-width: 100%; }
+.masonry-item.loaded:hover img {
+    transform: scale(1.05);
 }
 
 /* Keyframes */
@@ -426,6 +396,10 @@ footer { background: var(--brand-dark); color: var(--white); padding: 5rem 5% 2r
 @media (max-width: 768px) {
     .splash-logo-large { height: 75px; }
     .splash-wrapper { width: 220px; gap: 30px; }
+    .lightbox-nav { font-size: 2rem; padding: 0.5rem; }
+    .lightbox-prev { left: 0px; }
+    .lightbox-next { right: 0px; }
+    .contact-form-wrapper { max-width: 100%; }
 }
 
 /* Media Queries */
