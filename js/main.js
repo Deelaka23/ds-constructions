@@ -52,14 +52,29 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // 3. Scroll Animation Observer
-    const observer = new IntersectionObserver((entries) => {
+    // 3. Scroll Animation & True Lazy Load Observer
+    const observer = new IntersectionObserver((entries, obs) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
+                // 1. Fade in the element
                 entry.target.classList.add('visible');
+                
+                // 2. True Lazy Load: Grab the image inside the item
+                const img = entry.target.querySelector('img');
+                
+                // If the image exists and hasn't been given its source yet...
+                if (img && !img.src) {
+                    img.src = img.dataset.src; // This triggers the actual download!
+                }
+                
+                // 3. Stop observing once it is loaded to save memory
+                obs.unobserve(entry.target);
             }
         });
-    }, { threshold: 0.1 });
+    }, { 
+        threshold: 0.1, 
+        rootMargin: "0px 0px 300px 0px" // Starts downloading slightly before it scrolls into view
+    });
 
     document.querySelectorAll('.fade-element').forEach(el => observer.observe(el));
 
@@ -92,7 +107,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const galleryGrid = document.getElementById('galleryGrid');
     if (galleryGrid) {
         
-        // Inject Lightbox HTML with Next/Prev Arrows
         const lightboxHTML = `
             <div id="lightbox" class="lightbox">
                 <span class="lightbox-close">&times;</span>
@@ -112,7 +126,6 @@ document.addEventListener('DOMContentLoaded', () => {
         let currentImageIndex = 1;
         const totalImages = 57;
 
-        // Open Lightbox Function
         const openLightbox = (index) => {
             currentImageIndex = index;
             lightboxImg.src = `images/project-${index}.jpeg`;
@@ -120,14 +133,12 @@ document.addEventListener('DOMContentLoaded', () => {
             document.body.style.overflow = 'hidden'; 
         };
 
-        // Close Lightbox
         const closeLightbox = () => {
             lightbox.classList.remove('show');
             document.body.style.overflow = 'auto'; 
             setTimeout(() => lightboxImg.src = '', 300); 
         };
 
-        // Navigate Lightbox
         const showNext = (e) => {
             if(e) e.stopPropagation();
             currentImageIndex = currentImageIndex >= totalImages ? 1 : currentImageIndex + 1;
@@ -140,7 +151,6 @@ document.addEventListener('DOMContentLoaded', () => {
             lightboxImg.src = `images/project-${currentImageIndex}.jpeg`;
         };
 
-        // Event Listeners for Lightbox
         closeBtn.addEventListener('click', closeLightbox);
         btnNext.addEventListener('click', showNext);
         btnPrev.addEventListener('click', showPrev);
@@ -156,7 +166,6 @@ document.addEventListener('DOMContentLoaded', () => {
             if (e.key === 'ArrowLeft') showPrev();
         });
 
-        // Generate 57 Images using DocumentFragment
         const fragment = document.createDocumentFragment();
 
         for (let i = 1; i <= totalImages; i++) {
@@ -165,16 +174,14 @@ document.addEventListener('DOMContentLoaded', () => {
             item.style.transitionDelay = `${(i % 3) * 0.05}s`; 
             
             const img = document.createElement('img');
-            img.src = `images/project-${i}.jpeg`; 
-            img.alt = `DS Constructions Project Image ${i}`;
-            img.loading = 'lazy'; 
-            img.decoding = 'async';
+            // CRITICAL CHANGE: We use dataset.src instead of src. 
+            // The browser will NOT download this until the observer (above) says so.
+            img.dataset.src = `images/project-${i}.jpeg`; 
+            img.alt = `DS Construction Project Image ${i}`;
+            img.decoding = 'async'; 
             
+            img.onload = () => item.classList.add('loaded');
             
-            // Remove skeleton loader effect once the image actually downloads
-            img.onload = () => img.classList.add('loaded');
-            
-            // Click to open lightbox at this specific image's index
             img.addEventListener('click', () => openLightbox(i));
             
             item.appendChild(img);
