@@ -301,6 +301,116 @@ footer { background: var(--brand-dark); color: var(--white); padding: 5rem 5% 2r
     transform: translateY(-100%);
 }
 
+/* --- Skeleton Loaders for Gallery --- */
+@keyframes skeletonPulse {
+    0% { background-color: #E5E7EB; }
+    100% { background-color: #D1D5DB; }
+}
+
+.masonry-item {
+    background-color: #E5E7EB;
+    animation: skeletonPulse 1.5s infinite alternate;
+    min-height: 200px; /* Gives the box shape before image loads */
+}
+
+.masonry-item img {
+    /* Image stays hidden until fully loaded, then covers the skeleton */
+    opacity: 0; 
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+/* Added by JS once image downloads */
+.masonry-item img.loaded {
+    opacity: 1;
+}
+
+/* --- Contact Form Styles --- */
+.contact-form-wrapper {
+    flex: 1;
+    max-width: 500px;
+    background: var(--white);
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.contact-form input, .contact-form textarea {
+    width: 100%;
+    padding: 1rem;
+    border: 1px solid #E5E7EB;
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 1rem;
+}
+
+.contact-form input:focus, .contact-form textarea:focus {
+    outline: none;
+    border-color: var(--brand-orange);
+}
+
+.contact-form button {
+    width: 100%;
+}
+
+/* --- Lightbox Navigation Arrows --- */
+.lightbox-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--white);
+    font-size: 3rem;
+    cursor: pointer;
+    z-index: 2002;
+    padding: 1rem;
+    transition: color 0.3s ease;
+
+    /* ADD THESE TWO LINES: */
+    user-select: none; /* Stops the blue text-selection box on fast clicking */
+    -webkit-tap-highlight-color: transparent; /* Stops the blue flash on mobile taps */
+}
+
+.lightbox-nav:hover { color: var(--brand-orange); }
+.lightbox-prev { left: 20px; }
+.lightbox-next { right: 20px; }
+
+/* --- Skeleton Loaders for Gallery --- */
+@keyframes skeletonPulse {
+    0% { background-color: #E5E7EB; }
+    100% { background-color: #D1D5DB; }
+}
+
+.masonry-item {
+    background-color: #E5E7EB;
+    /* This creates the smooth breathing grey effect */
+    animation: skeletonPulse 1.5s infinite alternate; 
+    min-height: 250px; /* Gives the box a shape before the image loads */
+}
+
+.masonry-item img {
+    /* Image stays hidden until fully loaded */
+    opacity: 0; 
+    transition: opacity 0.6s ease, transform 0.5s ease;
+}
+
+/* This class gets added by JS exactly when the image finishes downloading */
+.masonry-item img.loaded {
+    opacity: 1;
+}
+
+/* Mobile styling for arrows */
+@media (max-width: 768px) {
+    .lightbox-nav { font-size: 2rem; padding: 0.5rem; }
+    .lightbox-prev { left: 0px; }
+    .lightbox-next { right: 0px; }
+    .contact-form-wrapper { max-width: 100%; }
+}
+
 /* Keyframes */
 @keyframes riseUp {
     0% { transform: translateY(150%); }
